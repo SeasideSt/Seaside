@@ -38,7 +38,7 @@ jobs:
           echo "Chrome $CHROME_VERSION"
           npm install selenium-standalone
           npx selenium-standalone install --singleDriverInstall=chrome --drivers.chrome.version=$CHROME_VERSION
-          nohup npx selenium-standalone start --singleDriverInstall=chrome --drivers.chrome.version=$CHROME_VERSION > selenium.log 2>&1 &
+          nohup npx selenium-standalone start --singleDriverStart=chrome --drivers.chrome.version=$CHROME_VERSION > selenium.log 2>&1 &
           if ! timeout 60 bash -c 'until curl -sf http://localhost:4444/status > /dev/null; do sleep 1; done'; then
             echo "Selenium server did not start within 60s:"
             cat selenium.log
