@@ -38,13 +38,22 @@ jobs:
           echo "Chrome $CHROME_VERSION"
           npm install selenium-standalone
           npx selenium-standalone install --singleDriverInstall=chrome --drivers.chrome.version=$CHROME_VERSION
-          npx selenium-standalone start  --singleDriverInstall=chrome --drivers.chrome.version=$CHROME_VERSION &
+          nohup npx selenium-standalone start --singleDriverInstall=chrome --drivers.chrome.version=$CHROME_VERSION > selenium.log 2>&1 &
+          if ! timeout 60 bash -c 'until curl -sf http://localhost:4444/status > /dev/null; do sleep 1; done'; then
+            echo "Selenium server did not start within 60s:"
+            cat selenium.log
+            exit 1
+          fi
+          echo "Selenium server is up"
       - name: Run tests
         run: smalltalkci -s ${{ matrix.smalltalk }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         timeout-minutes: 20
+      - name: Show selenium log
+        if: failure()
+        run: cat selenium.log || true
       - name: Archive production artifacts
         uses: actions/upload-artifact@v4
         if: always()
