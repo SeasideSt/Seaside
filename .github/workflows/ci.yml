@@ -24,7 +24,9 @@ jobs:
     continue-on-error: ${{ matrix.experimental }}
     name: ${{ matrix.smalltalk }}
     steps:
-      - uses: browser-actions/setup-chrome@v2
+      - uses: nanasess/setup-chromedriver@v3.1.0
+        with:
+         chromeapp: google-chrome-stable
       - uses: actions/checkout@v4
       - uses: hpi-swa/setup-smalltalkCI@v1
         with:
