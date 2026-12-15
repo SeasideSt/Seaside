@@ -24,9 +24,6 @@ jobs:
     continue-on-error: ${{ matrix.experimental }}
     name: ${{ matrix.smalltalk }}
     steps:
-      - uses: nanasess/setup-chromedriver@v3.1.0
-        with:
-         chromeapp: google-chrome-stable
       - uses: actions/checkout@v4
       - uses: hpi-swa/setup-smalltalkCI@v1
         with:
@@ -36,7 +33,12 @@ jobs:
       # - name: Setup tmate session
       #   uses: mxschmitt/action-tmate@v3
       - name: Install selenium
-        run: npm install selenium-standalone && npx selenium-standalone install && npx selenium-standalone start &
+        run: |
+          CHROME_VERSION=$(google-chrome-stable --version | grep -oE '[0-9]+(\.[0-9]+){3}')
+          echo "Chrome $CHROME_VERSION"
+          npm install selenium-standalone
+          npx selenium-standalone install --singleDriverInstall=chrome --drivers.chrome.version=$CHROME_VERSION
+          npx selenium-standalone start  --singleDriverInstall=chrome --drivers.chrome.version=$CHROME_VERSION &
       - name: Run tests
         run: smalltalkci -s ${{ matrix.smalltalk }}
         env:
