@@ -2,4 +2,4 @@ tests-utilities
 testIsWindow
 	self
 		assert: (self jQuery isWindow: Dictionary new)
-		equals: self function , '.isWindow({})'
+		equals: '(function(o){return o!=null&&o===o.window})({})'
