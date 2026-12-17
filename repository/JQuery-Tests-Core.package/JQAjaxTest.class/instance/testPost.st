@@ -8,4 +8,7 @@ testPost
 		equals: self function, '.post("/","foo")'.
 	self
 		assert: (self jQuery post addParameter: 'foo' -> true)
-		equals: self function, '.post("/","foo="+encodeURIComponent(true))'
+		equals: self function, '.post("/","foo="+encodeURIComponent(true))'.
+	self
+		assert: (self jQuery post dataType: 'json'; yourself)
+		equals: self function, '.post("/",null,null,"json")'
