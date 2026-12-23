@@ -49,7 +49,7 @@ baselinepharo: spec
 				package: 'Seaside-Pharo-Tools-Spec2' with: [ spec requires: #('Seaside-Tools-Core') ] ].
 			
 	spec
-		for: #(#'pharo10.x' #'pharo11.x' #'pharo12.x' #'pharo13.x')
+		for: #(#'pharo10.x' #'pharo11.x' #'pharo12.x' #'pharo13.x' #'pharo14.x')
 		do: [ 
 			spec 
 				package: 'Seaside-Microdown' with: [ spec requires: #('Seaside-Canvas' "TODO: requires microdown") ];
