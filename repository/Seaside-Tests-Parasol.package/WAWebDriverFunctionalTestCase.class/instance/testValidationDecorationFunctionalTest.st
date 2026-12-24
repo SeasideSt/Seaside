@@ -13,4 +13,5 @@ testValidationDecorationFunctionalTest
 	self assert: (driver findElementByTagName: 'h3') getText equals: 'Validation Succeeded!'.
 	
 	((driver findElementsByTagName: 'input') detect:[ :e | (e getAttribute:'value') = 'Ok' ]) click.
+	(Delay forMilliseconds: 300) wait.
 	self assert: (driver findElementsByPartialLinkText: 'Start') notEmpty

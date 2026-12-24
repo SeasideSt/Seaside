@@ -15,11 +15,13 @@ testNamedTempAt
 	frames do: [ :each |
 		| tempNames |
 		"fails on Squeak"
-		self shouldnt: [ tempNames := each tempNames ] raise: Notification.
+		self shouldnt: [ tempNames := (each respondsTo: #tempNames) ifTrue:[ each tempNames ] ifFalse: [ each temporaryVariableNames ] ] raise: Notification.
 		tempNames withIndexDo: [ :name :index  |
-			(each respondsTo: #tempNamed:)
+			(each respondsTo: #temporaryVariableNamed:)
 				ifTrue: [
-					"fails on Pharo"
-					self shouldnt: [ each tempNamed: name ] raise: Error ]
+					"fails on Pharo <14"
+					self shouldnt: [ each temporaryVariableNamed: name ] raise: Error ]
 				ifFalse: [
-					self shouldnt: [ each namedTempAt: index ] raise: Error ] ] ]
+					(each respondsTo: #tempNamed:)
+						ifTrue:[ self shouldnt: [ each temporaryVariableNamed: name ] raise: Error ]
+						ifFalse:[	 self shouldnt: [ each namedTempAt: index ] raise: Error ] ] ] ]
